@@ -42,6 +42,7 @@ export const story: string[] = [
   "I got into tech thanks to my mum. She works in the field and encouraged me to give it a try. I studied Software Engineering at ISEP in Porto, and my capstone was an internship at Accenture, where I built the MVP of a privacy-first mobile app and started its Google Cloud data pipeline.",
   "Since then I have found my place in backend and infrastructure. I like the problems underneath everything else: data that has to arrive, services that have to stay up, costs that have to make sense. I prefer to settle them with measurements, not opinions.",
   "I also enjoy the team side of the job: helping colleagues get unstuck, reviewing designs, and leading releases and incidents when things get tense. I work in English every day with colleagues in Germany.",
+  "My team works AI-natively. We build our own GitHub Copilot agents and skills that pick up a ticket and implement it, review pull requests, write tests, triage dependency updates and prepare releases, connected to our tools through MCP. AI drafts the work; we stay in charge of design, review and every production step.",
 ];
 
 export type Role = {
@@ -67,8 +68,9 @@ export const experience: Role[] = [
       "Set up a production-like environment with Terraform, Helm and Argo CD at about 30% under budget.",
       "Validated 2× peak-traffic capacity for a partner load test across ingress, autoscaling, the auth proxy and the cache.",
       "Root-caused Kafka dead-letter incidents, patched a critical JVM CVE across runtime images and led releases with rollback plans.",
+      "Work with GitHub Copilot agents and 15+ team-built skills, connected to Jira, Confluence and Grafana through MCP, for coding, review, testing and incident triage. I contribute to the shared skills library.",
     ],
-    stack: ["Java 21", "Quarkus", "Kafka", "AWS", "Terraform", "Kubernetes", "Argo CD"],
+    stack: ["Java 21", "Quarkus", "Kafka", "AWS", "Terraform", "Kubernetes", "Argo CD", "GitHub Copilot"],
   },
   {
     company: "Critical TechWorks (BMW Group)",
@@ -122,6 +124,7 @@ export const skills: SkillGroup[] = [
   { group: "Cloud", items: ["AWS Lambda", "S3", "EKS", "IAM", "Secrets Manager", "AppConfig"] },
   { group: "Platform", items: ["Terraform", "Kubernetes", "Helm", "Argo CD", "Docker", "Istio", "GitHub Actions"] },
   { group: "Observability", items: ["Prometheus", "Grafana", "OpenTelemetry"] },
+  { group: "AI-native", items: ["GitHub Copilot agents", "Custom agents and skills", "MCP", "Prompt engineering"] },
   { group: "Testing", items: ["JUnit 5", "Mockito", "REST Assured", "WireMock", "Testcontainers", "SonarQube"] },
   { group: "Frontend", items: ["Angular", "TypeScript", "RxJS", "React"] },
 ];
