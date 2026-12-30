@@ -1,0 +1,311 @@
+---
+import "@fontsource-variable/ibm-plex-sans/wdth.css";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import me from "../assets/me.png";
+import { profile, snapshot, flow, impact, story, experience, education, skills, certifications, languages } from "../data/profile";
+---
+
+<Base themeColor="#1F3864">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="band hero">
+    <div class="wrap">
+      <nav class="bar" aria-label="Main">
+        <div class="links">
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href={profile.resume} download="Sergio_Lopes_Resume.pdf">Résumé (PDF)</a>
+        </div>
+      </nav>
+
+      <div class="top">
+        <div class="pitch">
+          <div class="id">
+            <Image src={me} alt={`Portrait of ${profile.name}`} width={88} height={88} class="photo" densities={[1, 2]} loading="eager" />
+            <div>
+              <h1>{profile.name}</h1>
+              <p class="role">{profile.role}</p>
+            </div>
+          </div>
+
+          <p class="headline">{profile.headline}</p>
+          <p class="intro">{profile.intro}</p>
+          <div class="actions">
+            <a class="btn" href={profile.resume} download="Sergio_Lopes_Resume.pdf">Download résumé (PDF)</a>
+            <a class="btn ghost" href={`mailto:${profile.email}`}>Email me</a>
+          </div>
+        </div>
+        <dl class="snapshot">
+          {snapshot.map((x) => (
+            <div>
+              <dt>{x.label}</dt>
+              <dd>{x.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="story" aria-labelledby="story-h">
+      <h2 id="story-h">About me</h2>
+      {story.map((p) => <p>{p}</p>)}
+    </section>
+
+    <section class="impact" aria-labelledby="impact-h">
+      <h2 id="impact-h">What changed because of my work</h2>
+      <ul>
+        {impact.map((s) => (
+          <li><b>{s.value}</b> {s.label}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="rail">
+        {experience.map((r, i) => (
+          <li class={i === 0 ? "now" : ""}>
+            <p class="meta">{r.company}, {r.start} to {r.end === "Present" ? "now" : r.end}</p>
+            <h3>{r.title}</h3>
+            <p class="summary">{r.summary}</p>
+            {i === 0 && (
+              <figure class="flow">
+                <ol aria-label="How vehicle diagnostic data flows through the gateway">
+                  <li class="sources">
+                    {flow.sources.map((s) => <span class="node">{s}</span>)}
+                  </li>
+                  <li class="pipe" aria-hidden="true"><span class="pulse"></span></li>
+                  <li class="node gate">
+                    <strong>{flow.gateway}</strong>
+                    <span>{flow.gatewayNote}</span>
+                  </li>
+                  <li class="pipe" aria-hidden="true"><span class="pulse late"></span></li>
+                  <li class="node out">{flow.consumers}</li>
+                </ol>
+                <figcaption>{flow.caption}</figcaption>
+              </figure>
+            )}
+            {r.points.length > 0 && <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>}
+            <p class="stack">Worked with {r.stack.join(", ")}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <dl class="skills">
+        {skills.map((g) => (
+          <div>
+            <dt>{g.group}</dt>
+            <dd>{g.items.join(", ")}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </main>
+
+  <footer class="band foot">
+    <div class="wrap">
+      <div class="facts">
+        <div>
+          <h2>Education</h2>
+          <p>{education.degree}<br />{education.school}, {education.years}</p>
+        </div>
+        <div>
+          <h2>Certifications</h2>
+          <ul>{certifications.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div>
+          <h2>Languages</h2>
+          <ul>{languages.map((l) => <li>{l}</li>)}</ul>
+        </div>
+      </div>
+      <div class="contact">
+        <p>Want to talk? Email me at <a href={`mailto:${profile.email}`}>{profile.email}</a> or find me on <a href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn</a>.</p>
+        <a class="btn" href={profile.resume} download="Sergio_Lopes_Resume.pdf">Download résumé (PDF)</a>
+      </div>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  const flow = document.querySelector(".flow");
+  if (flow && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { flow.classList.add("go"); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(flow);
+  }
+</script>
+
+<style is:global>
+  :root {
+    --navy: #1f3864;
+    --navy-deep: #162a4c;
+    --ink: #1b2433;
+    --muted: #55627a;
+    --paper: #f6f8fb;
+    --line: #d5dce8;
+    --signal: #f2b134;
+    --font: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+</style>
+
+<style>
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; background: var(--signal); color: var(--ink); padding: .5rem .9rem; font-weight: 600; }
+  .skip:focus { top: 1rem; }
+
+  .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+  .band { background: var(--navy); color: #fff; }
+
+  /* Hero */
+  .hero { padding-block: 1.25rem 5rem; }
+  .bar { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .links a { text-decoration: none; color: #c9d5ea; font-size: .95rem; }
+  .links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 4rem; align-items: end; margin-top: 4.5rem; }
+  .id { display: flex; align-items: center; gap: 1.25rem; }
+  .snapshot { margin: 0; padding: 1.25rem 1.4rem; border-left: 3px solid var(--signal); background: var(--navy-deep); border-radius: 0 6px 6px 0; }
+  .snapshot div + div { margin-top: .9rem; }
+  .snapshot dt { font-size: .85rem; color: #9fb0cc; }
+  .snapshot dd { margin: .1rem 0 0; color: #fff; line-height: 1.4; }
+  .photo { border-radius: 50%; width: 88px; height: 88px; object-fit: cover; border: 3px solid rgba(255,255,255,.85); }
+  h1 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+  .role { margin: .2rem 0 0; color: #c9d5ea; }
+
+  .headline {
+    margin: 2.5rem 0 0;
+    max-width: 22ch;
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+    font-stretch: 85%;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+
+  .intro { margin: 1.5rem 0 0; max-width: 56ch; font-size: 1.2rem; color: #dbe3f1; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2.25rem; }
+  .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); }
+  .btn.ghost:hover { background: rgba(255,255,255,.1); }
+
+  /* The data-flow diagram is the one memorable thing on the page. */
+  .flow { margin: 1.25rem 0 1.25rem; max-width: none; }
+  .rail > li.now { max-width: none; }
+  .rail > li.now > :not(.flow) { max-width: 66ch; }
+  .flow ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+  .node {
+    display: block;
+    padding: .6rem .9rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 6px;
+    font-size: .9rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .sources { display: grid; gap: .6rem; }
+  .out { max-width: 15rem; }
+  .gate {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    border-left: 6px solid var(--signal);
+    padding: 1rem 1.25rem;
+  }
+  .gate strong { display: block; font-size: 1.15rem; font-stretch: 90%; }
+  .gate span { display: block; font-size: .85rem; color: #c9d5ea; }
+  .pipe { flex: 1; min-width: 2.5rem; height: 2px; background: #8d9cb6; position: relative; overflow: hidden; }
+  .pulse {
+    position: absolute; top: -3px; left: -10px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 10px var(--signal);
+    animation: travel 1.6s cubic-bezier(.5,0,.5,1) .3s 3 both paused;
+  }
+  .pulse.late { animation-delay: 1.2s; }
+  .flow.go .pulse { animation-play-state: running; }
+  @keyframes travel { from { left: -10px; } to { left: 100%; } }
+  .flow figcaption { margin-top: .75rem; color: var(--muted); font-size: .9rem; max-width: 60ch; }
+
+  /* Main */
+  main { padding-block: 4.5rem 2rem; }
+  section { margin-bottom: 4.5rem; }
+  h2 { margin: 0 0 1.5rem; font-size: 1.6rem; font-stretch: 85%; font-weight: 600; color: var(--navy); line-height: 1.2; }
+
+  .impact ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 3rem; }
+  .impact li { max-width: 34ch; font-size: 1.1rem; line-height: 1.45; }
+  .impact b { display: inline-block; margin-right: .35rem; padding: 0 .4rem; background: var(--navy); color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: 4px; }
+
+  .story p { max-width: 62ch; margin: 0 0 1.1rem; }
+
+  .rail { list-style: none; margin: 0; padding: 0 0 0 2rem; border-left: 2px solid var(--line); }
+  .rail > li { position: relative; padding-bottom: 2.75rem; max-width: 66ch; }
+  .rail > li:last-child { padding-bottom: 0; }
+  .rail > li::before {
+    content: ""; position: absolute; left: calc(-2rem - 7px); top: .45rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--navy);
+  }
+  .rail > li.now::before { background: var(--signal); border-color: var(--signal); }
+  .meta { margin: 0; color: var(--muted); font-size: .95rem; }
+  h3 { margin: .15rem 0 .4rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .summary { margin: 0 0 .6rem; }
+  .rail ul { margin: 0 0 .6rem; padding-left: 1.15rem; }
+  .rail ul li { margin-bottom: .3rem; }
+  .rail ul li::marker { color: var(--navy); }
+  .stack { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .skills { margin: 0; display: grid; gap: 0; max-width: 52rem; }
+  .skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+  .skills div:last-child { border-bottom: 1px solid var(--line); }
+  .skills dt { font-weight: 600; color: var(--navy); }
+  .skills dd { margin: 0; }
+
+  /* Footer */
+  .foot { padding-block: 3.5rem 3rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .foot h2 { color: #fff; font-size: 1.1rem; margin-bottom: .6rem; }
+  .foot p, .foot ul { margin: 0; color: #dbe3f1; font-size: .98rem; }
+  .foot ul { list-style: none; padding: 0; }
+  .contact { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.25); display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact p { font-size: 1.1rem; color: #fff; }
+  .contact a:not(.btn) { color: #fff; text-underline-offset: 4px; }
+  .btn { display: inline-block; background: var(--signal); color: var(--ink); font-weight: 600; text-decoration: none; padding: .75rem 1.25rem; border-radius: 6px; }
+  .btn:hover { background: #ffc552; }
+
+  @media (max-width: 760px) {
+    .top { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 3rem; }
+    .flow ol { flex-direction: column; align-items: stretch; }
+    .out { max-width: none; }
+    .pipe { width: 2px; height: 2.25rem; min-width: 0; flex: none; align-self: center; }
+    .pulse { left: -3px; top: -10px; animation-name: drop; }
+    @keyframes drop { from { top: -10px; } to { top: 100%; } }
+    .impact ul, .facts { grid-template-columns: 1fr; }
+    .skills div { grid-template-columns: 1fr; gap: .15rem; }
+    .rail { padding-left: 1.4rem; }
+    .rail > li::before { left: calc(-1.4rem - 7px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { display: none; }
+  }
+</style>
